@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ferretería El Tornillo — Portada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Work+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --charcoal:#1E2124;
+    --charcoal-2:#282C2F;
+    --concrete:#EDE9E1;
+    --paper:#F8F6F2;
+    --yellow:#F5B400;
+    --rust:#C1502E;
+    --steel:#8B9297;
+    --ink:#1A1C1E;
+    --line-dark:#3A3F42;
+    --radius:6px;
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  
+  /* 1. Fondo con Malla Industrial */
+  body{
+    margin:0;
+    background-color: #0d0f11;
+    background-image: 
+      linear-gradient(rgba(245, 180, 0, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(245, 180, 0, 0.04) 1px, transparent 1px),
+      radial-gradient(circle at 10% 20%, rgba(245, 180, 0, 0.08) 0%, transparent 40%),
+      radial-gradient(circle at 90% 80%, rgba(193, 80, 46, 0.08) 0%, transparent 40%);
+    background-size: 40px 40px, 40px 40px, 100% 100%, 100% 100%;
+    color:var(--ink);
+    font-family:'Work Sans',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+  }
+  
+  h1,h2,h3{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:0;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  .page-wrap{width: 100%; max-width:1440px; margin:0 auto;}
+  
+  /* ENCABEZADO CON CONTENEDOR EN LA ESQUINA DERECHA */
+  .header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 24px;
+  }
+
+  .header-tag {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .demo-label{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--yellow);letter-spacing:.14em; font-weight:600;}
+  .live-badge {
+    width: 8px; height: 8px; background: var(--yellow); border-radius: 50%;
+    box-shadow: 0 0 12px var(--yellow);
+    animation: pulse 2s infinite;
+  }
+  .demo-title{
+    font-size:36px;
+    color:var(--paper);
+    margin:0;
+    text-shadow: 0 2px 15px rgba(245, 180, 0, 0.2);
+    background: linear-gradient(180deg, #FFFFFF 0%, #D1D5DB 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* ACCIONES Y WIDGET DE LA ESQUINA */
+  .header-corner-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  /* BOTÓN "IR AL CATÁLOGO" */
+  .btn-catalog {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Oswald', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: var(--yellow);
+    border: none;
+    padding: 9px 16px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(245, 180, 0, 0.3), 2px 2px 0 rgba(0,0,0,0.8);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  }
+  .btn-catalog:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(245, 180, 0, 0.4), 3px 3px 0 rgba(0,0,0,0.8);
+    background: #ffbe0a;
+  }
+  .btn-catalog:active {
+    transform: translateY(0);
+    box-shadow: 1px 1px 0 rgba(0,0,0,0.8);
+  }
+  .btn-catalog svg {
+    width: 14px;
+    height: 14px;
+    stroke-width: 2.5;
+  }
+
+  /* WIDGET DE ESTADO Y RELOJ */
+  .corner-status-widget {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(30, 33, 36, 0.7);
+    border: 1px solid var(--line-dark);
+    border-right: 3px solid var(--yellow);
+    padding: 8px 16px;
+    border-radius: 4px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  }
+  .corner-status-dot {
+    width: 8px;
+    height: 8px;
+    background: #00E676;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #00E676;
+    animation: pulse 1.5s infinite;
+  }
+  .corner-status-info {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+  }
+  .corner-status-text {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: #00E676;
+    letter-spacing: 0.12em;
+    font-weight: 600;
+  }
+  .corner-clock {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--paper);
+    letter-spacing: 0.05em;
+  }
+
+  /* LAYOUT PRINCIPAL */
+  .hero-container {
+    display: grid;
+    grid-template-columns: 240px 1fr 240px;
+    gap: 24px;
+    align-items: stretch;
+  }
+
+  /* PANELES LATERALES CON BORDES ILUMINADOS */
+  .side-panel {
+    position: relative;
+    background: var(--charcoal);
+    border: 1px solid var(--line-dark);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+    background-image: linear-gradient(180deg, #23272b 0%, #17191b 100%);
+    overflow: hidden;
+  }
+  .side-panel::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--yellow), transparent);
+  }
+
+  .panel-title {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--yellow);
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--line-dark);
+    padding-bottom: 10px;
+  }
+
+  .stat-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.05);
+    padding: 14px;
+    border-radius: 4px;
+    margin-bottom: 14px;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .stat-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--yellow);
+    box-shadow: 0 4px 15px rgba(245, 180, 0, 0.15);
+  }
+  .stat-number {
+    font-family: 'Oswald', sans-serif;
+    font-size: 26px;
+    color: var(--paper);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-label {
+    font-size: 12px;
+    color: var(--steel);
+    line-height: 1.3;
+  }
+
+  .side-feature-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .feature-icon {
+    width: 36px; height: 36px; border-radius: 4px;
+    background: rgba(245, 180, 0, 0.1);
+    color: var(--yellow);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .feature-icon svg { width: 18px; height: 18px; }
+  .feature-text { font-size: 13px; color: var(--paper); font-weight: 500; }
+  .feature-sub { font-size: 11px; color: var(--steel); display: block; }
+
+  /* CARRUSEL CON ESQUINAS ESTILO KIOSCO TÁCTICO */
+  .carousel{
+    position:relative;
+    background:var(--charcoal);
+    border-radius:var(--radius);
+    overflow:hidden;
+    border:1px solid var(--line-dark);
+    outline:none;
+    box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.9);
+  }
+  .carousel::after {
+    content: '';
+    position: absolute;
+    top: 10px; right: 10px;
+    width: 14px; height: 14px;
+    border-top: 2px solid var(--yellow);
+    border-right: 2px solid var(--yellow);
+    pointer-events: none;
+    z-index: 4;
+  }
+  .carousel::before {
+    content: '';
+    position: absolute;
+    bottom: 54px; left: 10px;
+    width: 14px; height: 14px;
+    border-bottom: 2px solid var(--yellow);
+    border-left: 2px solid var(--yellow);
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  .car-viewport{overflow:hidden;}
+  .car-track{
+    display:flex;
+    transition:transform .65s cubic-bezier(.65,0,.35,1);
+    will-change:transform;
+    touch-action:pan-y;
+    cursor:grab;
+  }
+  .car-track.dragging{transition:none;cursor:grabbing;}
+
+  .slide{
+    flex:0 0 100%;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    min-height:480px;
+    user-select:none;
+    -webkit-user-select:none;
+  }
+  
+  .slide-visual{
+    position:relative;
+    background-color:var(--charcoal-2);
+    background-image: 
+      radial-gradient(circle, #3A3F42 1.8px, transparent 1.8px),
+      linear-gradient(to right, rgba(0,0,0,0.4), transparent);
+    background-size:28px 28px, 100% 100%;
+    display:flex;align-items:center;justify-content:center;
+    border-right:1px solid var(--line-dark);
+    overflow: hidden;
+  }
+
+  .slide-visual .icon-ring{
+    width:200px;height:200px;border-radius:50%;
+    background:var(--yellow);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow: 0 0 50px rgba(245, 180, 0, 0.45), 0 0 100px rgba(245, 180, 0, 0.2), inset 0 0 15px rgba(255, 255, 255, 0.5);
+    animation:floaty 5s ease-in-out infinite;
+    position: relative;
+    z-index: 2;
+  }
+  
+  .slide[data-accent="rust"] .icon-ring{
+    background:var(--rust);
+    box-shadow: 0 0 50px rgba(193, 80, 46, 0.5), 0 0 100px rgba(193, 80, 46, 0.25), inset 0 0 15px rgba(255, 255, 255, 0.5);
+  }
+
+  .slide-visual .icon-ring svg{width:96px;height:96px;color:var(--ink);}
+  .slide[data-accent="rust"] .icon-ring svg{color:var(--paper);}
+
+  .promo-badge {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(245, 180, 0, 0.15);
+    border: 1px solid var(--yellow);
+    color: var(--yellow);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 3px;
+    letter-spacing: 0.1em;
+    backdrop-filter: blur(4px);
+    z-index: 3;
+  }
+  .slide[data-accent="rust"] .promo-badge {
+    background: rgba(193, 80, 46, 0.2);
+    border-color: var(--rust);
+    color: #FF8A65;
+  }
+
+  /* ANIMACIONES */
+  @keyframes spin { 100% { transform: rotate(360deg); } }
+  @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.95); } }
+  @keyframes floaty { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-12px);} }
+
+  .anim-spin { animation: spin 8s linear infinite; transform-origin: center; }
+  .anim-bounce { animation: bounce 2s ease-in-out infinite; }
+  .anim-pulse { animation: pulse 2.5s ease-in-out infinite; }
+
+  .slide-visual .stage-index{
+    position:absolute;top:20px;left:24px;
+    font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--paper);
+    letter-spacing:.12em; background: rgba(0,0,0,0.6); padding: 5px 12px; border-radius: 3px;
+    border: 1px solid rgba(255,255,255,0.15); backdrop-filter: blur(4px);
+    z-index: 3;
+  }
+
+  .slide-content{
+    padding:50px 52px;
+    display:flex;flex-direction:column;justify-content:center;
+    color:var(--paper);
+    background: linear-gradient(135deg, #1e2124 0%, #141618 100%);
+  }
+  .slide-eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.16em;
+    color:var(--yellow);text-transform:uppercase;margin-bottom:14px;display:block;
+    font-weight: 600;
+  }
+  .slide[data-accent="rust"] .slide-eyebrow{color:var(--rust);}
+  
+  .slide-content h3{
+    font-size:clamp(26px,3vw,38px);
+    line-height:1.1;
+    margin-bottom:16px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #D1D5DB 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .slide-content p{font-size:15px;color:#C9CDD0;line-height:1.65;max-width:40ch;margin:0 0 32px;}
+  
+  .slide-cta{
+    display:inline-flex;align-items:center;gap:10px;width:fit-content;
+    padding:14px 28px;
+    font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.08em;font-size:14px;font-weight:600;
+    background:var(--yellow);color:var(--ink);border-radius:var(--radius);
+    box-shadow:0 4px 15px rgba(245, 180, 0, 0.3), 4px 4px 0 rgba(0,0,0,.9);
+    transition:transform .15s ease, box-shadow .15s ease, background-color .15s ease;
+    text-decoration:none;
+  }
+  .slide[data-accent="rust"] .slide-cta { 
+    background: var(--rust); 
+    color: var(--paper); 
+    box-shadow:0 4px 15px rgba(193, 80, 46, 0.3), 4px 4px 0 rgba(0,0,0,.9);
+  }
+  .slide-cta:hover{transform:translate(-2px,-2px);box-shadow:0 6px 20px rgba(245, 180, 0, 0.4), 6px 6px 0 rgba(0,0,0,.9);}
+  .slide-cta:active{transform:translate(0,0);box-shadow:2px 2px 0 rgba(0,0,0,.9);}
+
+  /* CONTROLES */
+  .car-arrow{
+    position:absolute;top:50%;transform:translateY(-50%);
+    width:48px;height:48px;border-radius:50%;
+    background:rgba(0, 0, 0, 0.6);
+    backdrop-filter:blur(8px);
+    border:1px solid rgba(255,255,255,.2);
+    color:var(--paper);
+    display:flex;align-items:center;justify-content:center;
+    transition:all .2s ease;
+    z-index:5; cursor: pointer;
+  }
+  .car-arrow:hover{background:var(--yellow);color:var(--ink);border-color:var(--yellow); transform: translateY(-50%) scale(1.08);}
+  .car-arrow.prev{left:16px;}
+  .car-arrow.next{right:16px;}
+
+  .car-footer{
+    display:flex;align-items:center;gap:18px;
+    padding:16px 24px;
+    background:var(--charcoal-2);
+    border-top:1px solid var(--line-dark);
+  }
+  .car-segments{flex:1;display:flex;gap:8px;}
+  .segment{
+    position:relative;flex:1;height:5px;background:var(--line-dark);border-radius:3px;overflow:hidden;
+    cursor: pointer;
+  }
+  .segment::after{
+    content:"";position:absolute;top:0;left:0;height:100%;width:0%;
+    background:var(--yellow);border-radius:3px;
+  }
+  .segment.done::after{width:100%;background:var(--steel);}
+  .segment.active::after{
+    width:0%;background:var(--yellow);
+    animation-name:fillSeg;
+    animation-timing-function:linear;
+    animation-fill-mode:forwards;
+    animation-duration:var(--seg-dur, 5000ms);
+  }
+  .car-track:hover ~ .car-footer .segment.active::after,
+  .carousel.paused .segment.active::after{animation-play-state:paused;}
+  @keyframes fillSeg{from{width:0%;}to{width:100%;}}
+
+  .car-toggle{
+    width:32px;height:32px;border-radius:50%;
+    background:transparent;border:1px solid var(--line-dark);color:var(--paper);
+    display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    transition:all .15s ease; cursor: pointer;
+  }
+  .car-toggle:hover{border-color:var(--yellow);color:var(--yellow); background: rgba(255,255,255,0.05);}
+  .car-toggle svg{width:14px;height:14px;}
+
+  @media (max-width: 1180px) {
+    .hero-container { grid-template-columns: 1fr; }
+    .side-panel { display: none; }
+  }
+
+  @media (max-width:820px){
+    .header-container { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .header-corner-actions { width: 100%; justify-content: space-between; }
+    .slide{grid-template-columns:1fr;min-height:auto;}
+    .slide-visual{min-height:240px;border-right:none;border-bottom:1px solid var(--line-dark);}
+    .slide-visual .icon-ring{width:130px;height:130px;}
+    .slide-visual .icon-ring svg{width:60px;height:60px;}
+    .slide-content{padding:34px 26px;}
+  }
+</style>
+</head>
+<body>
+<div class="page-wrap">
+  
+  <div class="header-container">
+    <div>
+      <div class="header-tag">
+        <div class="live-badge"></div>
+        <span class="demo-label">FERRETERÍA EL TORNILLO</span>
+      </div>
+      <h1 class="demo-title">Catálogo interactivo de pasillos</h1>
+    </div>
+
+    <!-- ESQUINA SUPERIOR DERECHA (BOTÓN + WIDGET) -->
+    <div class="header-corner-actions">
+      <a href="ferreteria.html"target="_blank" class="btn-catalog">
+        <span>Ir ala pagina web</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+
+      <div class="corner-status-widget">
+        <div class="corner-status-dot"></div>
+        <div class="corner-status-info">
+          <span class="corner-status-text">SISTEMA ONLINE</span>
+          <span class="corner-clock" id="liveClock">00:00:00 AM</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-container">
+
+    <!-- PANEL IZQUIERDO -->
+    <aside class="side-panel">
+      <div>
+        <div class="panel-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          Promociones
+        </div>
+        
+        <div class="stat-card">
+          <div class="stat-number">15% OFF</div>
+          <div class="stat-label">En herramental eléctrico seleccionado</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-number">+100</div>
+          <div class="stat-label">Productos disponibles en inventario</div>
+        </div>
+      </div>
+
+      <div>
+        <div class="side-feature-item">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+          <div>
+            <span class="feature-text">Envíos express</span>
+            <span class="feature-sub">En la ciudad en 24h</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CARRUSEL -->
+    <section class="carousel" id="carousel">
+      <div class="car-viewport">
+        <div class="car-track" id="carTrack">
+
+          <article class="slide" data-accent="yellow">
+            <div class="slide-visual">
+              <span class="stage-index mono">01 / 08</span>
+              <span class="icon-ring">
+                <svg viewBox="0 0 48 48">
+                  <circle class="anim-spin" cx="24" cy="24" r="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="3 3"/>
+                  <path class="anim-spin" d="M24 10 L26 14 L24 18 L22 14 Z M24 30 L26 34 L24 38 L22 34 Z M10 24 L14 22 L18 24 L14 26 Z M30 24 L34 22 L38 24 L34 26 Z" fill="currentColor"/>
+                  <circle cx="24" cy="24" r="5" fill="currentColor"/>
+                </svg>
+              </span>
+              <div class="promo-badge">⚡ POPULAR</div>
+            </div>
+            <div class="slide-content">
+              <span class="slide-eyebrow">Pasillo 01 · Eléctricas</span>
+              <h3>Potencia para tu taller</h3>
+              <p>Taladros, sierras y lijadoras profesionales con hasta 15% de descuento esta semana.</p>
+              <a href="ferreteria.html" class="slide-cta">Ver pagina web →</a>
+            </div>
+          </article>
+
+          <article class="slide" data-accent="rust">
+            <div class="slide-visual">
+              <span class="stage-index mono">02 / 08</span>
+              <span class="icon-ring">
+                <svg viewBox="0 0 48 48" class="anim-bounce">
+                  <rect x="12" y="10" width="24" height="12" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>
+                  <path d="M36 16 H40 V28 H26 V38" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <div class="promo-badge">🎨 TENDENCIA</div>
+            </div>
+            <div class="slide-content">
+              <span class="slide-eyebrow">Pasillo 02 · Pintura</span>
+              <h3>Renová tu espacio</h3>
+              <p>Pinturas de alta durabilidad, brochas y rodillos para renovar cada pared.</p>
+              <a href="ferreteria.html" class="slide-cta">Ver pagina web →</a>
+            </div>
+          </article>
+
+          <article class="slide" data-accent="yellow">
+            <div class="slide-visual">
+              <span class="stage-index mono">03 / 08</span>
+              <span class="icon-ring">
+                <svg viewBox="0 0 48 48" class="anim-pulse">
+                  <path d="M8 28 C8 16, 40 16, 40 28 Z" fill="none" stroke="currentColor" stroke-width="3"/>
+                  <path d="M4 28 H44 V32 H4 Z" fill="currentColor"/>
+                  <path d="M24 16 V10" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <div class="promo-badge">🛡️ CERTIFICADO</div>
+            </div>
+            <div class="slide-content">
+              <span class="slide-eyebrow">Pasillo 03 · Seguridad</span>
+              <h3>Equipate para la obra</h3>
+              <p>Cascos, guantes y gafas certificadas para garantizar tu protección en todo trabajo.</p>
+              <a href="ferreteria.html" class="slide-cta">Ver pagina web →</a>
+            </div>
+          </article>
+          <article class="slide" data-accent="yellow">
+            <div class="slide-visual">
+              <span class="stage-index mono">04 / 08</span>
+              <span class="icon-ring">
+                <svg viewBox="0 0 48 48" class="anim-pulse">
+                  <rect x="4" y="18" width="40" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="3"/><rect x="4" y="14" width="8" height="18" rx="1.5" fill="none" stroke="currentColor" stroke-width="3"/><rect x="36" y="14" width="8" height="18" rx="1.5" fill="none" stroke="currentColor" stroke-width="3"/>
+                </svg>
+              </span>
+              <div class="promo-badge">🎨 TENDENCIA</div>
+            </div>
+            <div class="slide-content">
+              <span class="slide-eyebrow">Pasillo 04 · plomería</span>
+              <h3>Herramientas de utilidad</h3>
+              <p>Tubos pvc, Valvulas y cintas de teflon  certificadas para garantizado para un mejor  trabajo.</p>
+              <a href="ferreteria.html" class="slide-cta">Ver pagina web →</a>
+            </div>
+          </article>
+
+          <article class="slide" data-accent="rust">
+            <div class="slide-visual">
+              <span class="stage-index mono">05 / 08</span>
+              <span class="icon-ring">
+                <svg viewBox="0 0 48 48">
+                  <rect x="16" y="8" width="16" height="6" rx="1" fill="currentColor"/>
+                  <path class="anim-bounce" d="M21 14 V36 L24 40 L27 36 V14" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                  <line x1="21" y1="20" x2="27" y2="20" stroke="currentColor" stroke-width="2"/>
+                  <line x1="21" y1="26" x2="27" y2="26" stroke="currentColor" stroke-width="2"/>
+                  <line x1="21" y1="32" x2="27" y2="32" stroke="currentColor" stroke-width="2"/>
+                </svg>
+              </span>
+              <div class="promo-badge">📦 AL MAYOR</div>
+            </div>
+            <div class="slide-content">
+              <span class="slide-eyebrow">Pasillo 05 · Tornillería</span>
+              <h3>Fijaciones para todo</h3>
+              <p>Tornillos, pernos y anclas por caja o al detalle, con precio garantizado por unidad.</p>
+              <a href="ferreteria.html" class="slide-cta">Ver pagina web →</a>
+            </div>
+          </article>
+
+          <article class="slide" data-accent="yellow">
+            <div class="slide-visual">
+              <span class="stage-index mono">06 / 08</span>
+              <span class="icon-ring">
+                <svg viewBox="0 0 48 48" class="anim-bounce">
+                  <path d="M28 10 L38 20 L22 36" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+                  <rect x="8" y="30" width="22" height="10" rx="2" transform="rotate(-45 19 35)" fill="none" stroke="currentColor" stroke-width="3"/>
+                </svg>
+              </span>
+              <div class="promo-badge">🔧 ESSENTIALS</div>
+            </div>
+            <div class="slide-content">
+              <span class="slide-eyebrow">Pasillo 06 · Manuales</span>
+              <h3>El set completo</h3>
+              <p>Martillos, llaves, alicates y destornilladores listos para cualquier reparación.</p>
+              <a href="ferreteria.html" class="slide-cta">Ver pagina web →</a>
+            </div>
+          </article>
+          <article class="slide" data-accent="yellow">
+            <div class="slide-visual">
+              <span class="stage-index mono">07 / 08</span>
+              <span class="icon-ring">
+                <svg viewBox="0 0 48 48" class="anim-pulse">
+                  <path d="M14 44 L14 22 Q14 10 20 10 Q24 10 24 18 L24 44 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M24 20 Q24 12 29 12 Q33 12 33 20 L33 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M33 26 Q33 18 38 18 Q42 18 42 26 L42 44" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <div class="promo-badge">🛡️ CERTIFICADO</div>
+            </div>
+            <div class="slide-content">
+              <span class="slide-eyebrow">Pasillo 07 · Electricidad</span>
+              <h3>Electricidad y voltajes</h3>
+              <p>Cables de cobre, probador de voltaje, caja de registro y focos leb con variedad de colores.</p>
+              <a href="ferreteria.html" class="slide-cta">Ver pagina web →</a>
+            </div>
+          </article>
+          <article class="slide" data-accent="yellow">
+            <div class="slide-visual">
+              <span class="stage-index mono">08 / 08</span>
+              <span class="icon-ring">
+                <svg viewBox="0 0 48 48" class="anim-bounce">
+                  <rect x="16" y="16" width="16" height="26" rx="2" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 16 L20 8 L28 8 L28 16" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M28 10 L34 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M8 20 L4 18 M8 26 L3 26 M8 32 L4 34" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+                </svg>
+                </span>
+              <div class="promo-badge">📦 AL MAYOR</div>
+            </div>
+            <div class="slide-content">
+              <span class="slide-eyebrow">Pasillo 08 · Construccion</span>
+              <h3>Construccion Impecable</h3>
+              <p>cemento, Bolsas de concreto, grava y alambre recocido listo para usarse.</p>
+              <a href="ferreteria.html" class="slide-cta">Ver pagina web →</a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+
+      <button class="car-arrow prev" id="carPrev">
+        <svg viewBox="0 0 24 24"><path d="M15 5 L8 12 L15 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="car-arrow next" id="carNext">
+        <svg viewBox="0 0 24 24"><path d="M9 5 L16 12 L9 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <div class="car-footer">
+        <div class="car-segments" id="carSegments"></div>
+        <button class="car-toggle" id="carToggle">
+          <svg id="toggleIcon" viewBox="0 0 24 24"><path d="M8 5 L8 19 M16 5 L16 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- PANEL DERECHO -->
+    <aside class="side-panel">
+      <div>
+        <div class="panel-title">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          Servicios
+        </div>
+
+        <div class="side-feature-item">
+          <div class="feature-icon" style="color:var(--rust); background: rgba(193,80,46,0.1);">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div>
+            <span class="feature-text">Garantía total</span>
+            <span class="feature-sub">Calidad certificada</span>
+          </div>
+        </div>
+
+        <div class="side-feature-item">
+          <div class="feature-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <span class="feature-text">Sucursales</span>
+            <span class="feature-sub">Encuentra tu tienda</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="stat-card" style="margin-bottom:0; background: rgba(245,180,0,0.05); border-color: rgba(245,180,0,0.2);">
+        <div class="stat-label" style="color:var(--yellow); font-weight:600; margin-bottom:4px;">Atención a clientes</div>
+        <div class="stat-label">Lun a Sáb: 7:00 AM - 7:00 PM</div>
+      </div>
+    </aside>
+
+  </div>
+
+</div>
+
+<!-- JAVASCRIPT TOTALMENTE FUNCIONAL -->
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const carousel   = document.getElementById('carousel');
+  const track      = document.getElementById('carTrack');
+  const slides     = Array.from(track.children);
+  const segWrap    = document.getElementById('carSegments');
+  const prevBtn    = document.getElementById('carPrev');
+  const nextBtn    = document.getElementById('carNext');
+  const toggleBtn  = document.getElementById('carToggle');
+  const toggleIcon = document.getElementById('toggleIcon');
+  const clockEl    = document.getElementById('liveClock');
+
+  const DURATION = 5000;
+  let index = 0;
+  let playing = true;
+  let timer = null;
+  let segments = [];
+
+  // Reloj digital en tiempo real
+  function updateClock() {
+    const now = new Date();
+    clockEl.textContent = now.toLocaleTimeString();
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+
+  // Crear indicadores
+  slides.forEach((_, i) => {
+    const seg = document.createElement('div');
+    seg.className = 'segment';
+    seg.addEventListener('click', () => {
+      index = i;
+      update();
+      restartTimer();
+    });
+    segWrap.appendChild(seg);
+    segments.push(seg);
+  });
+
+  function paintSegments() {
+    segments.forEach((seg, i) => {
+      seg.classList.remove('active', 'done');
+      if (i < index) {
+        seg.classList.add('done');
+      }
+    });
+
+    const active = segments[index];
+    if (active) {
+      active.style.setProperty('--seg-dur', DURATION + 'ms');
+      void active.offsetWidth; // Forzar reflow de animación
+      active.classList.add('active');
+    }
+  }
+
+  function update() {
+    track.style.transform = 'translateX(-' + (index * 100) + '%)';
+    paintSegments();
+  }
+
+  function next() {
+    index = (index + 1) % slides.length;
+    update();
+  }
+
+  function prev() {
+    index = (index - 1 + slides.length) % slides.length;
+    update();
+  }
+
+  function startTimer() {
+    stopTimer();
+    if (playing) {
+      timer = setInterval(next, DURATION);
+    }
+  }
+
+  function stopTimer() {
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+  }
+
+  function restartTimer() {
+    startTimer();
+  }
+
+  prevBtn.addEventListener('click', () => { prev(); restartTimer(); });
+  nextBtn.addEventListener('click', () => { next(); restartTimer(); });
+
+  toggleBtn.addEventListener('click', function () {
+    playing = !playing;
+    carousel.classList.toggle('paused', !playing);
+    if (playing) {
+      toggleIcon.innerHTML = '<path d="M8 5 L8 19 M16 5 L16 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>';
+      startTimer();
+    } else {
+      toggleIcon.innerHTML = '<path d="M7 4 L19 12 L7 20 Z" fill="currentColor"/>';
+      stopTimer();
+    }
+  });
+
+  carousel.addEventListener('mouseenter', stopTimer);
+  carousel.addEventListener('mouseleave', () => { if (playing) startTimer(); });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { next(); restartTimer(); }
+    if (e.key === 'ArrowLeft') { prev(); restartTimer(); }
+  });
+
+  update();
+  startTimer();
+});
+</script>
+</body>
+</html>
